@@ -16,23 +16,40 @@ read -r choice
 case "$choice" in
     1)
         echo "Select Linux distribution:"
-        echo "1) Ubuntu 22.04"
-        echo "2) Debian 12"
-        printf "Choice [1-2]: "
+        echo "1) Ubuntu 24.04 LTS"
+        echo "2) Ubuntu 22.04 LTS"
+        echo "3) Ubuntu 20.04 LTS"
+        echo "4) Debian 12 (Bookworm)"
+        echo "5) Debian 11 (Bullseye)"
+        printf "Choice [1-5]: "
         read -r lchoice
-        if [ "$lchoice" = "2" ]; then
-            exec bash reinstall.sh debian 12
-        else
-            exec bash reinstall.sh ubuntu 22.04
-        fi
+        case "$lchoice" in
+            1) exec bash reinstall.sh ubuntu 24.04 ;;
+            2) exec bash reinstall.sh ubuntu 22.04 ;;
+            3) exec bash reinstall.sh ubuntu 20.04 ;;
+            4) exec bash reinstall.sh debian 12 ;;
+            5) exec bash reinstall.sh debian 11 ;;
+            *) echo "Invalid option!"; exit 1 ;;
+        esac
         ;;
     2)
-        echo "Installing Windows..."
-        exec bash reinstall.sh windows
+        echo "Select Windows version (English):"
+        echo "1) Windows 11 Pro (Latest)"
+        echo "2) Windows 10 Enterprise LTSC 2021"
+        echo "3) Windows Server 2022 Datacenter"
+        echo "4) Windows Server 2019 Datacenter"
+        printf "Choice [1-4]: "
+        read -r wchoice
+        case "$wchoice" in
+            1) exec bash reinstall.sh windows --windows-ver 11 ;;
+            2) exec bash reinstall.sh windows --windows-ver 10ltsc ;;
+            3) exec bash reinstall.sh windows --windows-ver 2022 ;;
+            4) exec bash reinstall.sh windows --windows-ver 2019 ;;
+            *) echo "Invalid option!"; exit 1 ;;
+        esac
         ;;
     3)
         echo "Clean rebuilding current OS..."
-        # Reinstall current distro using auto detection
         exec bash reinstall.sh
         ;;
     4)
@@ -49,4 +66,4 @@ case "$choice" in
         echo "Invalid option!"
         exit 1
         ;;
-es.
+esac
