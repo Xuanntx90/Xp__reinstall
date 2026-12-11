@@ -104,3 +104,21 @@ Không tồn tại `--windows-ver`, `--image`; dùng sai sẽ báo `Unexpected o
 Theo nhà cung cấp: **DigitalOcean = Legacy BIOS** (droplet mặc định, kể cả image Ubuntu mới);
 **Oracle Cloud = UEFI** (đã kiểm tra trên VPS của mình). Hetzner/Vultr tuỳ loại và tuỳ thời điểm
 tạo máy — đừng đoán, cứ chạy lệnh trên: nó phản ánh đúng chế độ mà bộ cài/DD sẽ gặp sau reboot.
+
+## 6) Chạy từ Windows (thay vì Linux)
+
+Nếu VPS đang chạy Windows và muốn cài lại sang Windows khác hoặc Linux:
+1. Mở `cmd` với quyền **Administrator**.
+2. Tải và chạy `reinstall.bat` (có sẵn trong repo):
+
+```batch
+certutil -urlcache -f -split https://raw.githubusercontent.com/Xuanntx90/Xp__reinstall/main/reinstall.bat
+reinstall.bat ubuntu 24.04
+reinstall.bat windows --image-name "Windows Server 2022 ServerStandard" --lang en-us
+reinstall.bat dd --img "https://dl.lamp.sh/vhd/en_win2016.xz"
+```
+
+Lưu ý:
+- Cú pháp lệnh bên Windows giống hệt Linux, chỉ đổi `bash reinstall.sh` thành `reinstall.bat`.
+- Nếu đường dẫn/link có ký tự đặc biệt, hãy bọc bằng `""` (dấu nháy kép), không dùng `''`.
+- Script tự gọi Cygwin/tools phụ trợ để phân vùng và ghi đĩa hệ thống.
