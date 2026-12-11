@@ -90,3 +90,17 @@ Thêm: `tiny10_23h2(_uefi).xz`, `tiny11_23h2(_uefi).xz` (bản siêu nhẹ 2-3GB
 | DD image | `dd --img "URL"` |
 
 Không tồn tại `--windows-ver`, `--image`; dùng sai sẽ báo `Unexpected option`.
+
+### UEFI hay Legacy BIOS? (tự phát hiện)
+
+```bash
+[ -d /sys/firmware/efi ] && echo UEFI || echo "Legacy BIOS"
+```
+
+- Có `/sys/firmware/efi` → firmware đang boot UEFI → dùng bản `_uefi.xz`.
+- Không có → Legacy BIOS (GRUB/MBR) → dùng bản không hậu tố.
+- `mini-reinstall.sh` tự chạy phép thử này và để Enter = giữ nguyên lựa chọn đúng.
+
+Theo nhà cung cấp: **DigitalOcean = Legacy BIOS** (droplet mặc định, kể cả image Ubuntu mới);
+**Oracle Cloud / Hetzner Cloud / Vultr (một số) = UEFI**. Không chắc thì cứ chạy lệnh trên —
+nó phản ánh đúng chế độ mà bộ cài/DD sẽ gặp sau khi reboot.

@@ -40,15 +40,23 @@ confirm() {
     [ "$a" = yes ] || { echo "Đã huỷ."; exit 0; }
 }
 
-# trả về "" (Legacy) hoặc "_uefi"; menu in ra stderr để không bị command substitution bắt
+# auto-detect firmware: "uefi" hoặc "bios"
+detect_boot() { [ -d /sys/firmware/efi ] && echo uefi || echo bios; }
+
+# menu in ra stderr để không bị command substitution bắt
 ask_boot() {
+    local det def label
+    det=$(detect_boot)
+    if [ "$det" = uefi ]; then def=1; label="UEFI"; else def=2; label="Legacy BIOS"; fi
     {
-        echo "  1) UEFI (mặc định, đa số VPS mới)"
+        echo "  Phát hiện firmware hiện tại: ${c_bld}$label${c_rst} (kiểm tra /sys/firmware/efi)"
+        echo "  1) UEFI"
         echo "  2) Legacy BIOS"
-        printf "  Chọn [1-2, Enter=UEFI]: "
+        printf "  Chọn [1-2, Enter=$def = giữ nguyên]: "
     } >&2
     read -r b
-    if [ "$b" = 2 ]; then echo ""; else echo "_uefi"; fi
+    b=${b:-$def}
+    if [ "$b" = 1 ]; then echo "_uefi"; else echo ""; fi
 }
 
 echo "=============================================="
