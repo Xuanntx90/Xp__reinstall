@@ -102,5 +102,5 @@ Không tồn tại `--windows-ver`, `--image`; dùng sai sẽ báo `Unexpected o
 - `mini-reinstall.sh` tự chạy phép thử này và để Enter = giữ nguyên lựa chọn đúng.
 
 Theo nhà cung cấp: **DigitalOcean = Legacy BIOS** (droplet mặc định, kể cả image Ubuntu mới);
-**Oracle Cloud / Hetzner Cloud / Vultr (một số) = UEFI**. Không chắc thì cứ chạy lệnh trên —
-nó phản ánh đúng chế độ mà bộ cài/DD sẽ gặp sau khi reboot.
+**Oracle Cloud = UEFI** (đã kiểm tra trên VPS của mình). Hetzner/Vultr tuỳ loại và tuỳ thời điểm
+tạo máy — đừng đoán, cứ chạy lệnh trên: nó phản ánh đúng chế độ mà bộ cài/DD sẽ gặp sau reboot.
