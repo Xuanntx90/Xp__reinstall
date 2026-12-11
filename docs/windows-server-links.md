@@ -57,3 +57,36 @@ Lưu ý: link zerofs/buzzheavier là trang trung gian — script sẽ hỏi
 | Server 2022 | 10/2031 |
 
 Chỉ dùng 2012/2016 cho lab, legacy app, hoặc test nội bộ — không mở RDP ra internet.
+
+## 5) DD / "ghost" image (raw `.xz`, không cần installer)
+
+Cách dùng: `bash reinstall.sh dd --img "<url>"` (hoặc menu 3 của `mini-reinstall.sh`).
+
+Nguồn: https://dl.lamp.sh/vhd/ (teddysun, build từ ISO MSDN, đã kiểm tra HTTP 200 ngày 10/12/2026).
+Chọn bản `_uefi` cho VPS UEFI, bản không hậu tố cho Legacy BIOS.
+
+| Bản | UEFI (khuyến nghị) | Legacy BIOS |
+|---|---|---|
+| Server 2012 R2 | en_win2012r2_uefi.xz | en_win2012r2.xz |
+| Server 2016 | en_win2016_uefi.xz | en_win2016.xz |
+| Server 2019 | en_win2019_uefi.xz | en_win2019.xz |
+| Server 2022 | en-us_win2022_uefi.xz | en-us_win2022.xz |
+| Server 2025 | en-us_win2025_uefi.xz | en-us_win2025.xz |
+| Win10 LTSC | en-us_win10_ltsc_uefi.xz | en-us_windows10_ltsc.xz |
+| Win11 LTSC | en-us_win11_ltsc_uefi.xz | en-us_win11_ltsc.xz |
+
+Thêm: `tiny10_23h2(_uefi).xz`, `tiny11_23h2(_uefi).xz` (bản siêu nhẹ 2-3GB, chỉ nên dùng lab).
+
+- Mật khẩu mặc định các image này: **Administrator / Teddysun.com** → đổi ngay sau khi vào RDP.
+- DD nhanh hơn ISO (2.5-4GB thay vì ~5GB + bộ cài), nhưng là **image đóng gói sẵn**: không kiểm chứng được nội dung như ISO gốc, có thể dính backdoor nếu nguồn lạ. Chỉ dùng nguồn quen (teddysun) và kiểm tra hash nếu có.
+- DD xong script tự mở rộng phân vân theo dung lượng đĩa VPS.
+
+### Cờ hợp lệ của reinstall.sh (đừng dùng sai)
+
+| Việc | Cờ đúng |
+|---|---|
+| Cài Linux | `bash reinstall.sh ubuntu 24.04` |
+| Cài Windows từ ISO | `windows --image-name "..." --lang en-us [--iso URL]` |
+| DD image | `dd --img "URL"` |
+
+Không tồn tại `--windows-ver`, `--image`; dùng sai sẽ báo `Unexpected option`.
