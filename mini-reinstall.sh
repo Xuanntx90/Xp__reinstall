@@ -2,12 +2,17 @@
 # Minimalist Reinstall Wrapper for Xuan Nguyen
 # Supports: 1. Linux (Ubuntu/Debian), 2. Windows, 3. Clean Rebuild current OS, 4. Custom Image URL
 
-# Ensure reinstall.sh exists locally
-if [ ! -f "reinstall.sh" ]; then
+# Always work from a fixed directory so reinstall.sh is found regardless of cwd/sudo
+WORKDIR=/tmp/mini-reinstall
+mkdir -p "$WORKDIR"
+cd "$WORKDIR" || exit 1
+
+if [ ! -s reinstall.sh ]; then
     echo "Downloading reinstall.sh core script..."
-    curl -sO https://raw.githubusercontent.com/Xuanntx90/Xp__reinstall/main/reinstall.sh || wget -qO reinstall.sh https://raw.githubusercontent.com/Xuanntx90/Xp__reinstall/main/reinstall.sh
-    chmod +x reinstall.sh
+    curl -fsSL -o reinstall.sh https://raw.githubusercontent.com/Xuanntx90/Xp__reinstall/main/reinstall.sh \
+        || wget -qO reinstall.sh https://raw.githubusercontent.com/Xuanntx90/Xp__reinstall/main/reinstall.sh
 fi
+chmod +x reinstall.sh
 
 echo "=========================================="
 echo "   Mini VPS Reinstall Tool (Xuan Edition)"
